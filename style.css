@@ -132,6 +132,29 @@ input:focus-visible {
   border-radius: var(--radius-sm);
 }
 
+/* Accessible Skip-to-Content Link */
+.skip-to-content {
+  position: absolute;
+  top: -120px;
+  left: 1.5rem;
+  background: var(--c-charcoal);
+  color: #FFFFFF;
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--radius-sm);
+  z-index: 10000;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-hover);
+  transition: top 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.skip-to-content:focus {
+  top: 1rem;
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
 /* --------------------------------------------------------------------------
    4. Utility & Layout Container
    -------------------------------------------------------------------------- */
@@ -403,7 +426,7 @@ input:focus-visible {
 }
 
 .hero-badge-spark {
-  color: #79669A;
+  color: #6B538C;
   animation: pulse-spark 2.4s infinite ease-in-out;
 }
 
@@ -1050,72 +1073,7 @@ input:focus-visible {
   font-weight: 600;
 }
 
-/* Project 2 CSS Graphic: Learnexa Study Flashcard Stack */
-.study-widget {
-  position: relative;
-  width: 100%;
-  max-width: 280px;
-  height: 110px;
-}
-
-.flashcard {
-  position: absolute;
-  width: 100%;
-  border-radius: var(--radius-md);
-  padding: 1rem 1.25rem;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  background: #FFFFFF;
-}
-
-.flashcard.back {
-  top: 14px;
-  left: 0;
-  transform: scale(0.92) rotate(-3deg);
-  opacity: 0.6;
-  background: var(--c-lavender);
-}
-
-.flashcard.front {
-  top: 0;
-  left: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100px;
-}
-
-.flashcard-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.7rem;
-  font-family: var(--font-mono);
-  color: var(--c-charcoal-muted);
-}
-
-.flashcard-topic {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--c-charcoal);
-}
-
-.flashcard-progress {
-  height: 4px;
-  width: 100%;
-  background: var(--c-bg-subtle);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.flashcard-bar {
-  height: 100%;
-  width: 65%;
-  background: #79669A;
-  border-radius: 2px;
-}
-
-/* Project 3 CSS Graphic: SafeCity Radar & Shield */
+/* Project 2 CSS Graphic: SafeCity Radar & Shield */
 .safecity-widget {
   width: 100%;
   max-width: 290px;
@@ -1179,48 +1137,6 @@ input:focus-visible {
 .safecity-sub {
   font-size: 0.72rem;
   color: var(--c-charcoal-muted);
-}
-
-/* Project 4 CSS Graphic: QuickBite Telegram Bot Chat Bubble */
-.quickbite-widget {
-  width: 100%;
-  max-width: 290px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.chat-bubble {
-  padding: 0.65rem 0.9rem;
-  border-radius: var(--radius-md);
-  font-size: 0.78rem;
-  max-width: 85%;
-  line-height: 1.4;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.bubble-bot {
-  background: #FFFFFF;
-  align-self: flex-start;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-bottom-left-radius: 2px;
-}
-
-.bubble-user {
-  background: var(--c-peach);
-  align-self: flex-end;
-  border: 1px solid rgba(211, 142, 90, 0.2);
-  border-bottom-right-radius: 2px;
-  color: var(--c-charcoal);
-  font-weight: 500;
-}
-
-.chat-badge {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: #B36838;
-  display: block;
-  margin-bottom: 0.2rem;
 }
 
 /* Project Card Content */
@@ -1854,6 +1770,27 @@ input:focus-visible {
   /* Mobile Navigation Drawer with Pure CSS */
   .nav-toggle-btn {
     display: flex;
+    position: relative;
+    z-index: 1100;
+  }
+
+  .nav-toggle-input {
+    display: block;
+    position: absolute;
+    top: 24px;
+    right: 1.5rem;
+    width: 28px;
+    height: 22px;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1200;
+    margin: 0;
+  }
+
+  .nav-toggle-input:focus-visible ~ .nav-toggle-btn {
+    outline: 2px solid var(--c-charcoal);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
   }
 
   .nav-links {
@@ -1948,6 +1885,61 @@ input:focus-visible {
     font-size: 0.86rem;
     padding: 0.75rem 1rem;
     border-radius: var(--radius-md);
+  }
+
+  /* Timeline responsive adjustments for mobile */
+  .timeline {
+    padding: 0.5rem 0;
+  }
+
+  .timeline::before {
+    left: 15px;
+  }
+
+  .timeline-node {
+    left: 1px;
+    width: 28px;
+    height: 28px;
+    font-size: 0.7rem;
+  }
+
+  .timeline-step {
+    padding-left: 48px;
+    margin-bottom: 2rem;
+  }
+
+  .timeline-content {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .artboard {
+    max-width: 100%;
+    height: 350px;
+  }
+
+  .art-card-code {
+    width: 250px;
+    padding: 1rem;
+  }
+
+  .art-card-music {
+    width: 220px;
+    padding: 0.9rem;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
   }
 }
 

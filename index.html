@@ -19,6 +19,9 @@
 </head>
 <body id="top">
 
+  <!-- Accessible Skip to Main Content Link -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
   <!-- ========================================================================
        Navigation Bar
        ======================================================================== -->
@@ -31,10 +34,10 @@
 
       <!-- Pure CSS mobile menu toggle -->
       <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-label="Toggle navigation menu">
-      <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
+      <label for="nav-toggle" class="nav-toggle-btn" aria-label="Open navigation menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
       </label>
 
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -49,7 +52,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- ======================================================================
          Hero Section
          ====================================================================== -->
@@ -58,7 +61,7 @@
         
         <div class="hero-content">
           <div class="hero-badge">
-            <span class="hero-badge-spark">✦</span>
+            <span class="hero-badge-spark" aria-hidden="true">✦</span>
             <span>CS STUDENT · ASPIRING AI DEVELOPER</span>
           </div>
 
@@ -76,10 +79,10 @@
 
           <div class="hero-actions">
             <a href="#projects" class="btn-primary">
-              Explore My Work <span class="arrow">↓</span>
+              Explore My Work <span class="arrow" aria-hidden="true">↓</span>
             </a>
             <a href="#contact" class="link-secondary">
-              Get in Touch →
+              Get in Touch <span aria-hidden="true">→</span>
             </a>
           </div>
 
@@ -183,15 +186,15 @@
 
             <div class="student-badges">
               <div class="student-badge-item">
-                <span class="badge-icon">🎓</span>
+                <span class="badge-icon" aria-hidden="true">🎓</span>
                 <span>BTech in CS & AI (1st Year)</span>
               </div>
               <div class="student-badge-item">
-                <span class="badge-icon">📍</span>
+                <span class="badge-icon" aria-hidden="true">📍</span>
                 <span>Newton School of Technology, Pune</span>
               </div>
               <div class="student-badge-item">
-                <span class="badge-icon">💡</span>
+                <span class="badge-icon" aria-hidden="true">💡</span>
                 <span>Hands-on Tinkering</span>
               </div>
             </div>
@@ -207,7 +210,7 @@
             
             <div class="creative-list">
               <div class="creative-item">
-                <span class="creative-icon">🎹</span>
+                <span class="creative-icon" aria-hidden="true">🎹</span>
                 <div>
                   <h4>Piano & Harmony</h4>
                   <p>Playing the piano teaches patience, phrasing, and the beauty of structured patterns.</p>
@@ -215,7 +218,7 @@
               </div>
 
               <div class="creative-item">
-                <span class="creative-icon">✍️</span>
+                <span class="creative-icon" aria-hidden="true">✍️</span>
                 <div>
                   <h4>Songwriting & Poetry</h4>
                   <p>Writing lyrics trains me to look closely at nuances, communicate clearly, and tell genuine stories.</p>
@@ -223,7 +226,7 @@
               </div>
 
               <div class="creative-item">
-                <span class="creative-icon">🌿</span>
+                <span class="creative-icon" aria-hidden="true">🌿</span>
                 <div>
                   <h4>Cross-Disciplinary Thinking</h4>
                   <p>Creativity and code aren't separate worlds — both require intuition, rhythm, and iterative refinement.</p>
@@ -253,7 +256,7 @@
           <!-- Category 1: Programming -->
           <div class="skill-category-card cat-programming">
             <div class="skill-cat-header">
-              <h3><span class="symbol">&lt;/&gt;</span> Programming</h3>
+              <h3><span class="symbol" aria-hidden="true">&lt;/&gt;</span> Programming</h3>
               <span class="skill-cat-pill">Core Languages</span>
             </div>
             <div class="chips-container">
@@ -267,7 +270,7 @@
           <!-- Category 2: Web Development -->
           <div class="skill-category-card cat-web">
             <div class="skill-cat-header">
-              <h3><span class="symbol">🌐</span> Web Development</h3>
+              <h3><span class="symbol" aria-hidden="true">🌐</span> Web Development</h3>
               <span class="skill-cat-pill">Frontend Stack</span>
             </div>
             <div class="chips-container">
@@ -282,7 +285,7 @@
           <!-- Category 3: Tools & Technologies -->
           <div class="skill-category-card cat-tools">
             <div class="skill-cat-header">
-              <h3><span class="symbol">⚡</span> Tools & Technologies</h3>
+              <h3><span class="symbol" aria-hidden="true">⚡</span> Tools & Technologies</h3>
               <span class="skill-cat-pill">Workflow & Cloud</span>
             </div>
             <div class="chips-container">
@@ -298,7 +301,7 @@
           <!-- Category 4: Areas of Interest -->
           <div class="skill-category-card cat-interests">
             <div class="skill-cat-header">
-              <h3><span class="symbol">🌱</span> Areas of Interest</h3>
+              <h3><span class="symbol" aria-hidden="true">🌱</span> Areas of Interest</h3>
               <span class="skill-cat-pill">Exploration</span>
             </div>
             <div class="chips-container">
@@ -411,22 +414,23 @@
               <h3 class="project-title">SafeCity</h3>
               
               <p class="project-desc">
-                A privacy-focused public-safety application concept explored during a hackathon with Team StackOverHack, examining how AI and software can address urgent, practical physical safety challenges.
+                A privacy-focused public-safety application concept developed during a hackathon with Team StackOverHack to explore how AI-driven distress detection and low-friction mobile interfaces can support emergency response in vulnerable scenarios.
               </p>
 
               <div class="project-details">
-                <div class="project-details-title">Proposed Concept Features:</div>
+                <div class="project-details-title">My Contributions (UI/UX Design):</div>
                 <ul>
-                  <li>AI-assisted detection of potential distress signals.</li>
-                  <li>Rapid emergency alerts and secure location sharing.</li>
-                  <li>Exploration of offline-first and mesh communication capabilities.</li>
+                  <li>Designed intuitive user interfaces and wireframes for emergency distress alerts and rapid one-tap signaling.</li>
+                  <li>Created accessible, high-contrast visual states prioritized for urgent, low-connectivity situations.</li>
+                  <li>Collaborated with team developers to map user emergency flows and secure location-sharing views.</li>
                 </ul>
               </div>
 
               <div class="project-tech">
+                <span class="tech-tag">UI/UX Design</span>
+                <span class="tech-tag">Wireframing</span>
+                <span class="tech-tag">Interface Prototyping</span>
                 <span class="tech-tag">Public Safety AI</span>
-                <span class="tech-tag">Location Logic</span>
-                <span class="tech-tag">Offline Exploration</span>
                 <span class="tech-tag">Rapid Prototyping</span>
               </div>
             </div>
@@ -453,7 +457,7 @@
           
           <!-- Experience 1: Open Source Exploration -->
           <article class="experience-card">
-            <span class="exp-type-badge exp-badge-open-source">🌐 Developer Growth</span>
+            <span class="exp-type-badge exp-badge-open-source"><span aria-hidden="true">🌐 </span>Developer Growth</span>
             <h3>Open-Source Exploration</h3>
             <div class="exp-context">GitHub Community</div>
             <p>
@@ -464,7 +468,7 @@
 
           <!-- Experience 2: College Community & Tech Activities -->
           <article class="experience-card">
-            <span class="exp-type-badge exp-badge-campus">🚀 Campus Ecosystem</span>
+            <span class="exp-type-badge exp-badge-campus"><span aria-hidden="true">🚀 </span>Campus Ecosystem</span>
             <h3>Tech &amp; Entrepreneurship Activities</h3>
             <div class="exp-context">Newton School of Technology</div>
             <p>
@@ -572,7 +576,7 @@
         <div class="beyond-grid">
           
           <article class="beyond-card card-piano">
-            <div class="beyond-icon-wrap">🎹</div>
+            <div class="beyond-icon-wrap" aria-hidden="true">🎹</div>
             <h3>Piano</h3>
             <p>
               Playing the piano is where discipline meets expression. Practicing chords and dynamics demands the same focus and muscle memory that debugging complex logic requires.
@@ -581,7 +585,7 @@
           </article>
 
           <article class="beyond-card card-music">
-            <div class="beyond-icon-wrap">🎵</div>
+            <div class="beyond-icon-wrap" aria-hidden="true">🎵</div>
             <h3>Music &amp; Songwriting</h3>
             <p>
               I love crafting melodies and exploring harmonies. Songwriting is an iterative process of testing arrangements until the feeling and message align naturally.
@@ -590,7 +594,7 @@
           </article>
 
           <article class="beyond-card card-poetry">
-            <div class="beyond-icon-wrap">✍️</div>
+            <div class="beyond-icon-wrap" aria-hidden="true">✍️</div>
             <h3>Poetry &amp; Writing</h3>
             <p>
               Poetry trains an appreciation for precision — choosing the single right word rather than five unnecessary ones. That same economy applies directly to writing clean code.
@@ -599,7 +603,7 @@
           </article>
 
           <article class="beyond-card card-reading">
-            <div class="beyond-icon-wrap">📖</div>
+            <div class="beyond-icon-wrap" aria-hidden="true">📖</div>
             <h3>Reading</h3>
             <p>
               Reading across genres keeps me grounded and continually broadens how I view human problems, historical ideas, and emerging technological trends.
@@ -618,7 +622,7 @@
       <div class="container">
         <div class="contact-wrapper">
           <div class="contact-badge">
-            <span>✦</span> Connect With Me
+            <span aria-hidden="true">✦</span> Connect With Me
           </div>
 
           <h2 id="contact-heading" class="contact-title">
@@ -632,19 +636,19 @@
           <div class="contact-channels">
             <!-- Email link -->
             <a href="mailto:shyamlibakale1001@gmail.com" class="contact-channel-card" aria-label="Send email to shyamlibakale1001@gmail.com">
-              <span class="channel-icon">✉️</span>
+              <span class="channel-icon" aria-hidden="true">✉️</span>
               <span>shyamlibakale1001@gmail.com</span>
             </a>
 
             <!-- GitHub link -->
             <a href="https://github.com/shyamlibakale1001-alt" target="_blank" rel="noopener noreferrer" class="contact-channel-card" aria-label="Visit Shyamli's GitHub profile">
-              <span class="channel-icon">🐙</span>
+              <span class="channel-icon" aria-hidden="true">🐙</span>
               <span>github.com/shyamlibakale1001-alt</span>
             </a>
 
             <!-- LinkedIn link -->
             <a href="https://www.linkedin.com/in/shyamlibakale/" target="_blank" rel="noopener noreferrer" class="contact-channel-card" aria-label="Visit Shyamli's LinkedIn profile">
-              <span class="channel-icon">💼</span>
+              <span class="channel-icon" aria-hidden="true">💼</span>
               <span>linkedin.com/in/shyamlibakale</span>
             </a>
           </div>
@@ -670,13 +674,13 @@
         </div>
         <a href="#top" class="back-to-top" aria-label="Back to top of the page">
           <span>Back to Top</span>
-          <span>↑</span>
+          <span aria-hidden="true">↑</span>
         </a>
       </div>
 
       <div class="footer-bottom">
         <p>Built with curiosity and a little bit of creativity.</p>
-        <p>&copy; 2025 Shyamli Bakale. Handcrafted with semantic HTML5 &amp; CSS3.</p>
+        <p>&copy; 2026 Shyamli Bakale. Handcrafted with semantic HTML5 &amp; CSS3.</p>
       </div>
     </div>
   </footer>
