@@ -407,6 +407,9 @@
       '.project-card',
       '.academic-card',
       '.achievement-card',
+      '.certificates-section .skill-cat-header',
+      '.certificates-section-desc',
+      '.cert-card',
       '.beyond-card',
       '.beyond-discovery-wrap',
       '.contact-wrapper'
@@ -905,5 +908,78 @@
       });
       btn.classList.add('is-resonating');
     });
+  });
+
+  /* ========================================================================
+     7. Certificate Lightbox Modal Viewer (Accessible on Desktop & Mobile)
+     ======================================================================== */
+  var certModal = document.getElementById('certificate-modal');
+  var certBackdrop = document.getElementById('cert-modal-backdrop');
+  var certCloseBtn = document.getElementById('cert-modal-close');
+  var certDismissBtn = document.getElementById('cert-modal-dismiss');
+  var certModalImg = document.getElementById('cert-modal-img');
+  var certModalTitle = document.getElementById('cert-modal-title');
+  var certModalIssuer = document.getElementById('cert-modal-issuer');
+  var certModalDate = document.getElementById('cert-modal-date');
+  var certModalPdf = document.getElementById('cert-modal-pdf');
+  var lastCertTrigger = null;
+
+  function openCertModal(trigger) {
+    if (!certModal || !trigger) return;
+    lastCertTrigger = trigger;
+    var imgSrc = trigger.getAttribute('data-cert-img') || '';
+    var pdfHref = trigger.getAttribute('data-cert-pdf') || '#';
+    var title = trigger.getAttribute('data-cert-title') || 'Certificate';
+    var issuer = trigger.getAttribute('data-cert-issuer') || '';
+    var dateText = trigger.getAttribute('data-cert-date') || 'Certificate Preview';
+
+    if (certModalImg) {
+      certModalImg.src = imgSrc;
+      certModalImg.alt = title + (issuer ? ' — ' + issuer : '');
+    }
+    if (certModalTitle) certModalTitle.textContent = title;
+    if (certModalIssuer) certModalIssuer.textContent = issuer;
+    if (certModalDate) certModalDate.textContent = dateText;
+    if (certModalPdf) certModalPdf.setAttribute('href', pdfHref);
+
+    certModal.hidden = false;
+    root.classList.add('modal-open');
+    window.requestAnimationFrame(function () {
+      certModal.classList.add('is-open');
+    });
+    if (certCloseBtn) {
+      certCloseBtn.focus();
+    }
+  }
+
+  function closeCertModal() {
+    if (!certModal || certModal.hidden) return;
+    certModal.classList.remove('is-open');
+    root.classList.remove('modal-open');
+    window.setTimeout(function () {
+      if (!certModal.classList.contains('is-open')) {
+        certModal.hidden = true;
+        if (certModalImg) certModalImg.removeAttribute('src');
+      }
+    }, isReducedMotion() ? 0 : 220);
+
+    if (lastCertTrigger && typeof lastCertTrigger.focus === 'function') {
+      lastCertTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll('.cert-preview-btn, .cert-open-modal-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openCertModal(btn);
+    });
+  });
+
+  if (certCloseBtn) certCloseBtn.addEventListener('click', closeCertModal);
+  if (certDismissBtn) certDismissBtn.addEventListener('click', closeCertModal);
+  if (certBackdrop) certBackdrop.addEventListener('click', closeCertModal);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && certModal && !certModal.hidden) {
+      closeCertModal();
+    }
   });
 })();
