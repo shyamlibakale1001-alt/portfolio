@@ -7,17 +7,23 @@
   <meta name="author" content="Shyamli Bakale">
   <meta name="theme-color" content="#F3EEE7" id="theme-color-meta">
 
-  <!-- Prevent theme flash (FOUC) by resolving saved or system preference before render -->
+  <!-- Prevent theme and intro flash (FOUC) before first render -->
   <script>
     (function () {
       try {
+        var root = document.documentElement;
         var saved = localStorage.getItem('portfolio-theme');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var theme = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
+        root.setAttribute('data-theme', theme);
         var meta = document.getElementById('theme-color-meta');
         if (meta) {
           meta.setAttribute('content', theme === 'dark' ? '#17151F' : '#F3EEE7');
+        }
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var introSeen = sessionStorage.getItem('portfolio-intro-seen') === '1';
+        if (!introSeen && !reducedMotion) {
+          root.classList.add('intro-active');
         }
       } catch (e) {}
     })();
@@ -34,6 +40,41 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
+
+  <!-- Soft Desktop Cursor Aura (Decorative, Pointer-None) -->
+  <div id="cursor-aura" class="cursor-aura" aria-hidden="true"></div>
+
+  <!-- Cinematic Opening Intro Screen (First Visit per Session, Skippable Anytime) -->
+  <div id="cinematic-intro" class="cinematic-intro" role="region" aria-label="Portfolio Introduction" hidden>
+    <div class="intro-atmosphere" aria-hidden="true">
+      <div class="intro-aura aura-one"></div>
+      <div class="intro-aura aura-two"></div>
+      <div class="intro-aura aura-three"></div>
+      <div id="intro-stars" class="intro-stars"></div>
+    </div>
+
+    <div class="intro-content">
+      <div class="intro-crest" aria-hidden="true">
+        <span class="intro-line"></span>
+        <span class="intro-star">✦</span>
+        <span class="intro-line"></span>
+      </div>
+      <p class="intro-eyebrow">PORTFOLIO · EDITION 2026</p>
+      <p id="intro-title" class="intro-name">Shyamli Bakale</p>
+      <p class="intro-subtitle">A little world of code, creativity &amp; everything in between.</p>
+      <div class="intro-progress-wrap" aria-hidden="true">
+        <div class="intro-progress-track">
+          <div class="intro-progress-fill"></div>
+        </div>
+        <span class="intro-progress-hint">Opening portfolio...</span>
+      </div>
+    </div>
+
+    <button type="button" id="skip-intro-btn" class="skip-intro-btn" aria-label="Skip opening introduction">
+      <span>Skip Intro</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
 
   <!-- Accessible Skip to Main Content Link -->
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -87,6 +128,9 @@
           <span aria-hidden="true"></span>
         </label>
       </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
     </div>
   </header>
 
@@ -1648,6 +1692,13 @@
             <p>
               Playing the piano is where discipline meets expression. Practicing chords and dynamics demands the same focus and muscle memory that debugging complex logic requires.
             </p>
+            <div class="mini-synth-keys" role="group" aria-label="Play gentle piano chords">
+              <button type="button" class="mini-key-btn" data-chord="C" aria-label="Play C major chord">C</button>
+              <button type="button" class="mini-key-btn" data-chord="Dm" aria-label="Play D minor chord">Dm</button>
+              <button type="button" class="mini-key-btn" data-chord="F" aria-label="Play F major chord">F</button>
+              <button type="button" class="mini-key-btn" data-chord="G" aria-label="Play G major chord">G</button>
+              <button type="button" class="mini-key-btn" data-chord="Am" aria-label="Play A minor chord">Am</button>
+            </div>
             <div class="beyond-detail">Classical &amp; contemporary melodies</div>
           </article>
 
@@ -1657,6 +1708,10 @@
             <p>
               I love crafting melodies and exploring harmonies. Songwriting is an iterative process of testing arrangements until the feeling and message align naturally.
             </p>
+            <button type="button" class="beyond-craft-btn" aria-pressed="false" data-default-label="Drafting melody &amp; cadence" data-alt-label="Refining bridge &amp; phrasing">
+              <span class="craft-dot" aria-hidden="true"></span>
+              <span class="craft-text">Drafting melody &amp; cadence</span>
+            </button>
             <div class="beyond-detail">Composition &amp; lyrical cadence</div>
           </article>
 
@@ -1666,6 +1721,10 @@
             <p>
               Poetry trains an appreciation for precision — choosing the single right word rather than five unnecessary ones. That same economy applies directly to writing clean code.
             </p>
+            <button type="button" class="beyond-craft-btn" aria-pressed="false" data-default-label="Quiet imagery &amp; meter" data-alt-label="Line breaks &amp; economy">
+              <span class="craft-dot" aria-hidden="true"></span>
+              <span class="craft-text">Quiet imagery &amp; meter</span>
+            </button>
             <div class="beyond-detail">Reflective verse &amp; storytelling</div>
           </article>
 
@@ -1675,9 +1734,95 @@
             <p>
               Reading across genres keeps me grounded and continually broadens how I view human problems, historical ideas, and emerging technological trends.
             </p>
+            <button type="button" class="beyond-craft-btn" aria-pressed="false" data-default-label="Page bookmarked" data-alt-label="Returned to shelf">
+              <span class="craft-dot" aria-hidden="true"></span>
+              <span class="craft-text">Page bookmarked</span>
+            </button>
             <div class="beyond-detail">Books, essays &amp; quiet reflection</div>
           </article>
 
+        </div>
+
+        <!-- Subtle Easter Egg Clue Inside Beyond Code (Intentionally Omitted From Main Navbar) -->
+        <div id="beyond-discovery" class="beyond-discovery-wrap">
+          <p class="beyond-discovery-clue">
+            Some notes sit quietly between the verses — look closely at the star.
+          </p>
+          <button
+            type="button"
+            id="secret-discovery-trigger"
+            class="secret-star-trigger"
+            aria-expanded="false"
+            aria-controls="secret-sanctuary"
+            aria-label="Open hidden corner: Between the Lines"
+          >
+            <span class="secret-star-halo" aria-hidden="true"></span>
+            <span class="secret-star-glyph" aria-hidden="true">✦</span>
+            <span class="secret-discovery-tooltip">click between the lines</span>
+          </button>
+        </div>
+
+        <!-- Hidden Surprise Sanctuary (Revealed On Interaction) -->
+        <div id="secret-sanctuary" class="secret-sanctuary" hidden aria-labelledby="secret-sanctuary-title">
+          <div class="secret-sanctuary-bg" aria-hidden="true">
+            <span class="secret-constellation s1">✦</span>
+            <span class="secret-constellation s2">✧</span>
+            <span class="secret-constellation s3">✦</span>
+          </div>
+
+          <div class="secret-sanctuary-head">
+            <div>
+              <span class="secret-badge">Hidden Corner · Easter Egg Unlocked</span>
+              <h3 id="secret-sanctuary-title" class="secret-title">Between the <em>Lines</em></h3>
+            </div>
+            <button type="button" id="secret-close-btn" class="secret-close-btn" aria-label="Hide Between the Lines section">
+              <span>Fold Away</span>
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+
+          <p class="secret-intro">
+            You found the quieter room behind the codebase — a small space dedicated to the artists, melodies, written verses, and piano chords that shape how I unwind and think creatively.
+          </p>
+
+          <div class="secret-grid">
+            <article class="secret-card secret-card-artists">
+              <div class="secret-card-label">On Repeat · Musical Influences</div>
+              <h4>Taylor Swift &amp; One Direction</h4>
+              <p>
+                Two of my all-time favorite musical worlds. I gravitate toward Taylor Swift's narrative songwriting, nostalgic atmosphere, and emotional clarity, alongside the timeless energy and harmonies of One Direction.
+              </p>
+              <button type="button" id="secret-play-ambience-btn" class="secret-action-btn">
+                Play Midnight Keys ♪
+              </button>
+            </article>
+
+            <article class="secret-card secret-card-writing">
+              <div class="secret-card-label">Notebooks &amp; Rhythm</div>
+              <h4>Songwriting, Poetry &amp; Quiet Expression</h4>
+              <p>
+                Just as clean software breaks complex ideas into clear functions, writing lyrics and poetry means tuning pacing, imagery, and emotion until every single line earns its place.
+              </p>
+            </article>
+
+            <article class="secret-card secret-card-piano">
+              <div class="secret-card-label">Late-Night Keys · Interactive Chords</div>
+              <h4>Four Moods at the Piano</h4>
+              <p>
+                Tap a mood below to hear a soft synthesized progression built right in Web Audio.
+              </p>
+              <div class="secret-mood-row" role="group" aria-label="Interactive ambient mood chords">
+                <button type="button" class="secret-mood-btn" data-mood="dreamy">Dreamy</button>
+                <button type="button" class="secret-mood-btn" data-mood="nostalgic">Nostalgic</button>
+                <button type="button" class="secret-mood-btn" data-mood="cinematic">Cinematic</button>
+                <button type="button" class="secret-mood-btn" data-mood="starlit">Starlit</button>
+              </div>
+            </article>
+          </div>
+
+          <p class="secret-explorer-note">
+            ✦ Thank you for reading closely — curiosity makes both exploration and engineering worthwhile.
+          </p>
         </div>
       </div>
     </section>
@@ -1739,10 +1884,16 @@
           <span class="footer-name">Shyamli Bakale</span>
           <span class="footer-tagline">BTech CS &amp; AI Student · Open-Source Contributor · Music &amp; Piano Enthusiast</span>
         </div>
-        <a href="#top" class="back-to-top" aria-label="Back to top of the page">
-          <span>Back to Top</span>
-          <span aria-hidden="true">↑</span>
-        </a>
+        <div class="footer-actions">
+          <button type="button" id="replay-intro-btn" class="replay-intro-btn" aria-label="Replay opening introduction">
+            <span aria-hidden="true">✦</span>
+            <span>Replay Intro</span>
+          </button>
+          <a href="#top" class="back-to-top" aria-label="Back to top of the page">
+            <span>Back to Top</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
       </div>
 
       <div class="footer-bottom">
@@ -1752,84 +1903,55 @@
     </div>
   </footer>
 
-  <!-- Theme Toggle & Accessible Navigation Controller -->
-  <script>
-    (function () {
-      var STORAGE_KEY = 'portfolio-theme';
-      var root = document.documentElement;
-      var toggleBtn = document.getElementById('theme-toggle');
-      var metaTheme = document.getElementById('theme-color-meta');
-      var navToggle = document.getElementById('nav-toggle');
+  <!-- Floating Ambient Sound Controls (Strictly Opt-in, Never Autoplays) -->
+  <aside id="audio-dock" class="audio-dock" aria-label="Ambient Sound Controls">
+    <audio id="ambient-audio" preload="none" loop></audio>
 
-      function applyTheme(theme) {
-        var isDark = theme === 'dark';
-        root.setAttribute('data-theme', theme);
-        if (metaTheme) {
-          metaTheme.setAttribute('content', isDark ? '#17151F' : '#F3EEE7');
-        }
-        if (toggleBtn) {
-          toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-          toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-          toggleBtn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-        }
-      }
+    <div id="audio-embed-popover" class="audio-embed-popover" hidden>
+      <div class="audio-popover-head">
+        <span>Soundscape · Ambient Keys</span>
+        <button type="button" id="audio-popover-close" class="audio-mini-close" aria-label="Close music source panel">✕</button>
+      </div>
+      <p id="audio-source-note" class="audio-popover-note">
+        Synthesized dreamy instrumental chords via Web Audio API (no copyrighted recordings bundled). You can wire a licensed audio file or official Spotify/YouTube embed inside <code>script.js</code>.
+      </p>
+      <div id="official-embed-slot" class="official-embed-slot" hidden></div>
+    </div>
 
-      // Sync initial button attributes with anti-FOUC attribute resolved in <head>
-      var initialTheme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      applyTheme(initialTheme);
+    <div class="audio-dock-pill">
+      <button type="button" id="audio-play-btn" class="audio-ctrl-btn audio-play-btn" aria-pressed="false" aria-label="Play dreamy ambient music" title="Play dreamy ambient music">
+        <span class="audio-icon-play" aria-hidden="true">▶</span>
+        <span class="audio-icon-pause" aria-hidden="true">❚❚</span>
+      </button>
 
-      // Enable smooth transitions only after first paint to prevent load flash
-      window.requestAnimationFrame(function () {
-        root.classList.add('theme-transitions');
-      });
+      <div class="audio-status-info">
+        <div class="audio-eq" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="audio-labels">
+          <span class="audio-title" id="audio-track-label">Ambient Keys</span>
+          <span class="audio-state" id="audio-state-label">Sound Off · Opt-in</span>
+        </div>
+      </div>
 
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function () {
-          var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-          var next = current === 'dark' ? 'light' : 'dark';
-          applyTheme(next);
-          try {
-            localStorage.setItem(STORAGE_KEY, next);
-          } catch (e) {}
-        });
-      }
+      <button type="button" id="audio-mute-btn" class="audio-ctrl-btn" aria-pressed="false" aria-label="Mute ambient sound" title="Mute or unmute">
+        <span class="audio-icon-unmuted" aria-hidden="true">🔊</span>
+        <span class="audio-icon-muted" aria-hidden="true">🔇</span>
+      </button>
 
-      // Respect system theme changes if user has not manually chosen a theme
-      if (window.matchMedia) {
-        var mql = window.matchMedia('(prefers-color-scheme: dark)');
-        var handleSystemChange = function (e) {
-          try {
-            var saved = localStorage.getItem(STORAGE_KEY);
-            if (saved !== 'dark' && saved !== 'light') {
-              applyTheme(e.matches ? 'dark' : 'light');
-            }
-          } catch (err) {
-            applyTheme(e.matches ? 'dark' : 'light');
-          }
-        };
-        if (typeof mql.addEventListener === 'function') {
-          mql.addEventListener('change', handleSystemChange);
-        } else if (typeof mql.addListener === 'function') {
-          mql.addListener(handleSystemChange);
-        }
-      }
+      <div class="audio-volume-wrap">
+        <label for="audio-volume" class="sr-only">Ambient sound volume</label>
+        <input type="range" id="audio-volume" class="audio-volume-slider" min="0" max="1" step="0.05" value="0.35" aria-label="Ambient sound volume">
+      </div>
 
-      // Close mobile nav drawer when a navigation link is clicked or Escape is pressed
-      if (navToggle) {
-        var navLinks = document.querySelectorAll('.nav-links a');
-        navLinks.forEach(function (link) {
-          link.addEventListener('click', function () {
-            navToggle.checked = false;
-          });
-        });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && navToggle.checked) {
-            navToggle.checked = false;
-          }
-        });
-      }
-    })();
-  </script>
+      <button type="button" id="audio-info-btn" class="audio-ctrl-btn audio-info-btn" aria-expanded="false" aria-controls="audio-embed-popover" aria-label="Music source information" title="Music source options">
+        <span aria-hidden="true">♪</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Portfolio Experience Controller -->
+  <script src="script.js" defer></script>
 
 </body>
 </html>
