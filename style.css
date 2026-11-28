@@ -958,6 +958,43 @@ input:focus-visible {
   grid-column: 1 / -1;
 }
 
+.skill-crossref-row {
+  margin-top: 1.15rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-light);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.skill-crossref-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--c-charcoal-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.2rem;
+}
+
+.skill-crossref-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--c-lavender-tint);
+  border: 1px solid rgba(70, 55, 99, 0.2);
+  color: #463763;
+}
+
+.skill-crossref-link:hover {
+  background: var(--c-lavender);
+  border-color: #463763;
+  transform: translateY(-1px);
+}
+
 .chip-status {
   font-size: 0.68rem;
   font-family: var(--font-mono);
@@ -1564,6 +1601,51 @@ a.sai-repo-pill.pill-primary:hover {
   align-items: stretch;
 }
 
+.sai-quick-index {
+  background: var(--c-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.6rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.75rem;
+}
+
+.sai-quick-index-title {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-charcoal-muted);
+  margin-bottom: 0.85rem;
+}
+
+.sai-quick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sai-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--c-bg);
+  border: 1px solid var(--border-light);
+  color: var(--c-charcoal);
+}
+
+.sai-quick-pill:hover {
+  background: var(--c-lavender-tint);
+  border-color: rgba(70, 55, 99, 0.35);
+  transform: translateY(-1px);
+}
+
 .sai-pr-card {
   background: var(--c-surface);
   border: 1px solid var(--border-light);
@@ -1574,6 +1656,7 @@ a.sai-repo-pill.pill-primary:hover {
   flex-direction: column;
   gap: 1rem;
   transition: var(--transition);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 .sai-pr-card:hover {
@@ -1626,6 +1709,50 @@ a.sai-repo-pill.pill-primary:hover {
 .sai-pr-title {
   font-size: 1.25rem;
   line-height: 1.35;
+  color: var(--c-charcoal);
+}
+
+.sai-pr-title a {
+  color: var(--c-charcoal);
+  text-decoration: underline;
+  text-decoration-color: rgba(30, 30, 36, 0.25);
+  text-underline-offset: 3px;
+}
+
+.sai-pr-title a:hover {
+  text-decoration-color: var(--c-charcoal);
+}
+
+.sai-pr-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sai-concept-chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--c-bg-subtle);
+  color: var(--c-charcoal-body);
+  border: 1px solid var(--border-light);
+}
+
+.sai-pr-url-row {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--c-charcoal-muted);
+  word-break: break-all;
+}
+
+.sai-pr-url-row a {
+  color: #463763;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sai-pr-url-row a:hover {
   color: var(--c-charcoal);
 }
 
