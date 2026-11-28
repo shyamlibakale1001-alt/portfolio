@@ -3,36 +3,17 @@
  * Features:
  *   1. Light/Dark Theme toggle with localStorage & prefers-color-scheme sync
  *   2. Cinematic intro sequence with session persistence, Skip Intro, & Replay Intro
- *   3. Scroll progress indicator, active nav section observer, & gentle desktop parallax/aura
+ *   3. Scroll progress indicator, active nav section observer, cursor aura & Electric Arc Canvas
  *   4. GPU-composited scroll reveals with prefers-reduced-motion respect
  *   5. Interactive "Beyond the Screen" micro-interactions & "Between the Lines" secret sanctuary
- *   6. Opt-in Web Audio dreamy ambient soundscape with custom MP3 & official embed hooks
+ *   6. Accessible certificate preview modal viewer
  */
 (function () {
   'use strict';
 
-  /* ------------------------------------------------------------------------
-     Audio Customization Config
-     - Leave customAudioUrl empty to use the built-in royalty-free Web Audio
-       ambient keys synthesizer.
-     - Or set customAudioUrl to your own licensed MP3/OGG asset path
-       (e.g. 'assets/ambient-instrumental.mp3').
-     - Or set officialEmbedUrl to an official Spotify / YouTube embed iframe URL
-       (e.g. 'https://open.spotify.com/embed/playlist/...') to surface inside the info tray.
-     ------------------------------------------------------------------------ */
-  var AUDIO_CONFIG = {
-    customAudioUrl: '',
-    officialEmbedUrl: '',
-    trackTitle: 'Ambient Keys',
-    embedLabel: 'Official Embed'
-  };
-
   var STORAGE_KEYS = {
     theme: 'portfolio-theme',
     introSeen: 'portfolio-intro-seen',
-    audioMuted: 'portfolio-audio-muted',
-    audioVolume: 'portfolio-audio-volume',
-    audioWanted: 'portfolio-audio-wanted',
     secretFound: 'portfolio-secret-found'
   };
 
@@ -662,330 +643,8 @@
   initScrollReveals();
 
   /* ========================================================================
-     5. Ambient Sound Engine (Opt-in Web Audio Pad & Piano + MP3 / Embed Hooks)
+     5. Beyond Code Micro-Interactions & "Between the Lines" Secret Section
      ======================================================================== */
-  var audioEl = document.getElementById('ambient-audio');
-  var playBtn = document.getElementById('audio-play-btn');
-  var muteBtn = document.getElementById('audio-mute-btn');
-  var volumeSlider = document.getElementById('audio-volume');
-  var audioDock = document.getElementById('audio-dock');
-  var audioTrackLabel = document.getElementById('audio-track-label');
-  var audioStateLabel = document.getElementById('audio-state-label');
-  var audioInfoBtn = document.getElementById('audio-info-btn');
-  var audioPopover = document.getElementById('audio-embed-popover');
-  var audioPopoverClose = document.getElementById('audio-popover-close');
-  var audioSourceNote = document.getElementById('audio-source-note');
-  var officialEmbedSlot = document.getElementById('official-embed-slot');
-
-  var audioState = {
-    playing: false,
-    muted: false,
-    volume: 0.35,
-    mode: AUDIO_CONFIG.customAudioUrl ? 'file' : 'synth',
-    wasWanted: false
-  };
-
-  try {
-    var savedVol = parseFloat(localStorage.getItem(STORAGE_KEYS.audioVolume));
-    if (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) {
-      audioState.volume = savedVol;
-    }
-    audioState.muted = localStorage.getItem(STORAGE_KEYS.audioMuted) === '1';
-    audioState.wasWanted = localStorage.getItem(STORAGE_KEYS.audioWanted) === '1';
-  } catch (e) {}
-
-  /* Web Audio API state */
-  var audioCtx = null;
-  var masterGain = null;
-  var delayNode = null;
-  var loopInterval = null;
-  var progressionStep = 0;
-
-  /* Dreamy Fmaj7 -> Cmaj7 -> G6 -> Am9 progression (in Hz) */
-  var CHORD_PROGRESSION = [
-    [174.61, 220.0, 261.63, 329.63], /* Fmaj7 */
-    [130.81, 196.0, 246.94, 329.63], /* Cmaj7 */
-    [196.0, 246.94, 293.66, 329.63], /* G6    */
-    [220.0, 261.63, 329.63, 493.88]  /* Am9   */
-  ];
-
-  var NOTE_FREQS = {
-    C4: 261.63,
-    D4: 293.66,
-    E4: 329.63,
-    F4: 349.23,
-    G4: 392.0,
-    A4: 440.0,
-    B4: 493.88,
-    C5: 523.25
-  };
-
-  function ensureAudioContext() {
-    var AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!audioCtx) {
-      audioCtx = new AudioCtx();
-      masterGain = audioCtx.createGain();
-      var currentVol = audioState.muted ? 0 : audioState.volume;
-      masterGain.gain.setValueAtTime(currentVol, audioCtx.currentTime);
-
-      /* Gentle lowpass filter + subtle warm echo for dreamy atmosphere */
-      var toneFilter = audioCtx.createBiquadFilter();
-      toneFilter.type = 'lowpass';
-      toneFilter.frequency.setValueAtTime(1650, audioCtx.currentTime);
-
-      delayNode = audioCtx.createDelay(1.0);
-      delayNode.delayTime.setValueAtTime(0.38, audioCtx.currentTime);
-      var feedback = audioCtx.createGain();
-      feedback.gain.setValueAtTime(0.28, audioCtx.currentTime);
-
-      delayNode.connect(feedback);
-      feedback.connect(delayNode);
-      delayNode.connect(toneFilter);
-      toneFilter.connect(masterGain);
-      masterGain.connect(audioCtx.destination);
-      masterGain._toneFilter = toneFilter;
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(function () {});
-    }
-    return audioCtx;
-  }
-
-  function playSoftVoice(freq, startOffset, duration, peakGain, oscType) {
-    var ctx = ensureAudioContext();
-    if (!ctx || !masterGain || !masterGain._toneFilter) return;
-
-    var startTime = ctx.currentTime + startOffset;
-    var osc = ctx.createOscillator();
-    var env = ctx.createGain();
-    osc.type = oscType || 'sine';
-    osc.frequency.setValueAtTime(freq, startTime);
-
-    env.gain.setValueAtTime(0.0001, startTime);
-    env.gain.exponentialRampToValueAtTime(Math.max(peakGain, 0.001), startTime + 0.09);
-    env.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-    osc.connect(env);
-    env.connect(masterGain._toneFilter);
-    if (delayNode) env.connect(delayNode);
-
-    osc.start(startTime);
-    osc.stop(startTime + duration + 0.08);
-  }
-
-  function triggerSynthBar() {
-    if (!audioState.playing || audioState.mode !== 'synth') return;
-    var chord = CHORD_PROGRESSION[progressionStep % CHORD_PROGRESSION.length];
-    progressionStep += 1;
-    chord.forEach(function (freq, idx) {
-      /* Warm felt-piano arpeggiated entrance + soft sub-pad */
-      playSoftVoice(freq, idx * 0.42, 3.6, 0.095, 'triangle');
-      if (idx === 0) {
-        playSoftVoice(freq * 0.5, 0.0, 4.2, 0.06, 'sine');
-      }
-    });
-  }
-
-  function playSingleInteractiveChord(freqs) {
-    var ctx = ensureAudioContext();
-    if (!ctx || !masterGain) return;
-    var effectiveGain = audioState.muted ? 0 : Math.max(audioState.volume * 0.35, 0.08);
-    masterGain.gain.setTargetAtTime(effectiveGain, ctx.currentTime, 0.03);
-    freqs.forEach(function (freq, idx) {
-      playSoftVoice(freq, idx * 0.08, 1.65, 0.14, 'triangle');
-    });
-  }
-
-  function syncAudioUI() {
-    if (audioDock) {
-      audioDock.classList.toggle('is-playing', audioState.playing);
-      audioDock.classList.toggle('is-muted', audioState.muted);
-    }
-    if (playBtn) {
-      playBtn.setAttribute('aria-pressed', audioState.playing ? 'true' : 'false');
-      playBtn.setAttribute('aria-label', audioState.playing ? 'Pause ambient music' : 'Play dreamy ambient music');
-      playBtn.setAttribute('title', audioState.playing ? 'Pause music' : 'Play dreamy ambient music');
-    }
-    if (muteBtn) {
-      muteBtn.setAttribute('aria-pressed', audioState.muted ? 'true' : 'false');
-      muteBtn.setAttribute('aria-label', audioState.muted ? 'Unmute ambient sound' : 'Mute ambient sound');
-    }
-    if (volumeSlider) {
-      volumeSlider.value = String(audioState.volume);
-    }
-    if (audioTrackLabel) {
-      audioTrackLabel.textContent = AUDIO_CONFIG.trackTitle;
-    }
-    if (audioStateLabel) {
-      if (audioState.playing) {
-        audioStateLabel.textContent = audioState.muted ? 'Audio On · Muted' : 'Audio On · Playing';
-      } else {
-        audioStateLabel.textContent = audioState.wasWanted ? 'Paused · Resume' : 'Sound Off · Opt-in';
-      }
-    }
-  }
-
-  function updateMasterGain() {
-    var vol = audioState.muted ? 0 : audioState.volume;
-    if (audioEl) {
-      audioEl.volume = vol;
-      audioEl.muted = audioState.muted;
-    }
-    if (audioCtx && masterGain) {
-      masterGain.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.05);
-    }
-  }
-
-  function startAmbientPlayback() {
-    audioState.playing = true;
-    audioState.wasWanted = true;
-    try {
-      localStorage.setItem(STORAGE_KEYS.audioWanted, '1');
-    } catch (e) {}
-
-    if (audioState.mode === 'file' && audioEl && AUDIO_CONFIG.customAudioUrl) {
-      if (!audioEl.src) {
-        audioEl.src = AUDIO_CONFIG.customAudioUrl;
-      }
-      updateMasterGain();
-      var playPromise = audioEl.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(function () {
-          audioState.mode = 'synth';
-          startSynthLoop();
-        });
-      }
-    } else {
-      startSynthLoop();
-    }
-    syncAudioUI();
-  }
-
-  function startSynthLoop() {
-    ensureAudioContext();
-    updateMasterGain();
-    window.clearInterval(loopInterval);
-    triggerSynthBar();
-    loopInterval = window.setInterval(triggerSynthBar, 4000);
-  }
-
-  function stopAmbientPlayback() {
-    audioState.playing = false;
-    audioState.wasWanted = false;
-    try {
-      localStorage.setItem(STORAGE_KEYS.audioWanted, '0');
-    } catch (e) {}
-    window.clearInterval(loopInterval);
-    loopInterval = null;
-    if (audioEl && !audioEl.paused) {
-      audioEl.pause();
-    }
-    syncAudioUI();
-  }
-
-  if (playBtn) {
-    playBtn.addEventListener('click', function () {
-      if (audioState.playing) {
-        stopAmbientPlayback();
-      } else {
-        startAmbientPlayback();
-      }
-    });
-  }
-
-  if (muteBtn) {
-    muteBtn.addEventListener('click', function () {
-      audioState.muted = !audioState.muted;
-      try {
-        localStorage.setItem(STORAGE_KEYS.audioMuted, audioState.muted ? '1' : '0');
-      } catch (e) {}
-      updateMasterGain();
-      syncAudioUI();
-    });
-  }
-
-  if (volumeSlider) {
-    volumeSlider.addEventListener('input', function () {
-      var val = parseFloat(volumeSlider.value);
-      if (isNaN(val)) return;
-      audioState.volume = val;
-      if (val > 0 && audioState.muted) {
-        audioState.muted = false;
-      }
-      try {
-        localStorage.setItem(STORAGE_KEYS.audioVolume, String(val));
-        localStorage.setItem(STORAGE_KEYS.audioMuted, audioState.muted ? '1' : '0');
-      } catch (e) {}
-      updateMasterGain();
-      syncAudioUI();
-    });
-  }
-
-  /* Optional Official Embed Drawer inside Audio Popover */
-  if (AUDIO_CONFIG.officialEmbedUrl && officialEmbedSlot && audioSourceNote) {
-    var iframe = document.createElement('iframe');
-    iframe.src = AUDIO_CONFIG.officialEmbedUrl;
-    iframe.title = AUDIO_CONFIG.embedLabel;
-    iframe.loading = 'lazy';
-    iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-    iframe.className = 'official-embed-iframe';
-    officialEmbedSlot.appendChild(iframe);
-    officialEmbedSlot.hidden = false;
-    audioSourceNote.textContent = 'Official embedded player ready below, or toggle Ambient Keys anytime.';
-  }
-
-  function toggleAudioPopover(forceState) {
-    if (!audioPopover || !audioInfoBtn) return;
-    var nextOpen = typeof forceState === 'boolean' ? forceState : audioPopover.hidden;
-    audioPopover.hidden = !nextOpen;
-    audioInfoBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-  }
-
-  if (audioInfoBtn && audioPopover) {
-    audioInfoBtn.addEventListener('click', function () {
-      toggleAudioPopover();
-    });
-  }
-  if (audioPopoverClose) {
-    audioPopoverClose.addEventListener('click', function () {
-      toggleAudioPopover(false);
-    });
-  }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && audioPopover && !audioPopover.hidden) {
-      toggleAudioPopover(false);
-    }
-  });
-
-  syncAudioUI();
-
-  /* ========================================================================
-     6. Beyond Code Micro-Interactions & "Between the Lines" Secret Section
-     ======================================================================== */
-  /* Playable mini piano chord keys inside Beyond Code Piano card */
-  var PIANO_VOICINGS = {
-    C: [NOTE_FREQS.C4, NOTE_FREQS.E4, NOTE_FREQS.G4],
-    Dm: [NOTE_FREQS.D4, NOTE_FREQS.F4, NOTE_FREQS.A4],
-    F: [NOTE_FREQS.F4, NOTE_FREQS.A4, NOTE_FREQS.C5],
-    G: [NOTE_FREQS.G4, NOTE_FREQS.B4, NOTE_FREQS.D4 * 2],
-    Am: [NOTE_FREQS.A4, NOTE_FREQS.C5, NOTE_FREQS.E4 * 2]
-  };
-
-  document.querySelectorAll('.mini-key-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var chordName = btn.getAttribute('data-chord');
-      var freqs = PIANO_VOICINGS[chordName];
-      if (freqs) {
-        playSingleInteractiveChord(freqs);
-      }
-      btn.classList.add('is-struck');
-      window.setTimeout(function () {
-        btn.classList.remove('is-struck');
-      }, 420);
-    });
-  });
-
   /* Subtle creative toggle pills in Songwriting / Poetry / Reading cards */
   document.querySelectorAll('.beyond-craft-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -1005,7 +664,6 @@
   var secretTrigger = document.getElementById('secret-discovery-trigger');
   var secretSanctuary = document.getElementById('secret-sanctuary');
   var secretCloseBtn = document.getElementById('secret-close-btn');
-  var secretChordBtn = document.getElementById('secret-play-ambience-btn');
 
   if (discoveryWrap && secretTrigger && finePointer && !isReducedMotion()) {
     discoveryWrap.addEventListener(
@@ -1082,38 +740,8 @@
     });
   }
 
-  if (secretChordBtn) {
-    secretChordBtn.addEventListener('click', function () {
-      if (!audioState.playing) {
-        startAmbientPlayback();
-      }
-      secretChordBtn.textContent = audioState.playing ? 'Midnight Keys Playing ♪' : 'Play Midnight Keys ♪';
-    });
-  }
-
-  var SECRET_MOOD_CHORDS = {
-    dreamy: [174.61, 220.0, 261.63, 329.63],
-    nostalgic: [130.81, 196.0, 246.94, 329.63],
-    cinematic: [196.0, 246.94, 293.66, 392.0],
-    starlit: [220.0, 261.63, 329.63, 493.88]
-  };
-
-  document.querySelectorAll('.secret-mood-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var mood = btn.getAttribute('data-mood');
-      var freqs = SECRET_MOOD_CHORDS[mood];
-      if (freqs) {
-        playSingleInteractiveChord(freqs);
-      }
-      document.querySelectorAll('.secret-mood-btn').forEach(function (other) {
-        other.classList.remove('is-resonating');
-      });
-      btn.classList.add('is-resonating');
-    });
-  });
-
   /* ========================================================================
-     7. Certificate Lightbox Modal Viewer (Accessible on Desktop & Mobile)
+     6. Certificate Lightbox Modal Viewer (Accessible on Desktop & Mobile)
      ======================================================================== */
   var certModal = document.getElementById('certificate-modal');
   var certBackdrop = document.getElementById('cert-modal-backdrop');

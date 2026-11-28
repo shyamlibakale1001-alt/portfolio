@@ -1908,13 +1908,6 @@
             <p>
               Playing the piano is where discipline meets expression. Practicing chords and dynamics demands the same focus and muscle memory that debugging complex logic requires.
             </p>
-            <div class="mini-synth-keys" role="group" aria-label="Play gentle piano chords">
-              <button type="button" class="mini-key-btn" data-chord="C" aria-label="Play C major chord">C</button>
-              <button type="button" class="mini-key-btn" data-chord="Dm" aria-label="Play D minor chord">Dm</button>
-              <button type="button" class="mini-key-btn" data-chord="F" aria-label="Play F major chord">F</button>
-              <button type="button" class="mini-key-btn" data-chord="G" aria-label="Play G major chord">G</button>
-              <button type="button" class="mini-key-btn" data-chord="Am" aria-label="Play A minor chord">Am</button>
-            </div>
             <div class="beyond-detail">Classical &amp; contemporary melodies</div>
           </article>
 
@@ -2008,9 +2001,6 @@
               <p>
                 Two of my all-time favorite musical worlds. I gravitate toward Taylor Swift's narrative songwriting, nostalgic atmosphere, and emotional clarity, alongside the timeless energy and harmonies of One Direction.
               </p>
-              <button type="button" id="secret-play-ambience-btn" class="secret-action-btn">
-                Play Midnight Keys ♪
-              </button>
             </article>
 
             <article class="secret-card secret-card-writing">
@@ -2022,17 +2012,11 @@
             </article>
 
             <article class="secret-card secret-card-piano">
-              <div class="secret-card-label">Late-Night Keys · Interactive Chords</div>
-              <h4>Four Moods at the Piano</h4>
+              <div class="secret-card-label">Late-Night Keys · Creative Flow</div>
+              <h4>Harmony &amp; Phrasing at the Piano</h4>
               <p>
-                Tap a mood below to hear a soft synthesized progression built right in Web Audio.
+                Playing quiet chords and progressions at the piano clears the mental noise of debugging, turning musical phrasing and harmony into space for creative reflection.
               </p>
-              <div class="secret-mood-row" role="group" aria-label="Interactive ambient mood chords">
-                <button type="button" class="secret-mood-btn" data-mood="dreamy">Dreamy</button>
-                <button type="button" class="secret-mood-btn" data-mood="nostalgic">Nostalgic</button>
-                <button type="button" class="secret-mood-btn" data-mood="cinematic">Cinematic</button>
-                <button type="button" class="secret-mood-btn" data-mood="starlit">Starlit</button>
-              </div>
             </article>
           </div>
 
@@ -2118,53 +2102,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Floating Ambient Sound Controls (Strictly Opt-in, Never Autoplays) -->
-  <aside id="audio-dock" class="audio-dock" aria-label="Ambient Sound Controls">
-    <audio id="ambient-audio" preload="none" loop></audio>
-
-    <div id="audio-embed-popover" class="audio-embed-popover" hidden>
-      <div class="audio-popover-head">
-        <span>Soundscape · Ambient Keys</span>
-        <button type="button" id="audio-popover-close" class="audio-mini-close" aria-label="Close music source panel">✕</button>
-      </div>
-      <p id="audio-source-note" class="audio-popover-note">
-        Synthesized dreamy instrumental chords via Web Audio API (no copyrighted recordings bundled). You can wire a licensed audio file or official Spotify/YouTube embed inside <code>script.js</code>.
-      </p>
-      <div id="official-embed-slot" class="official-embed-slot" hidden></div>
-    </div>
-
-    <div class="audio-dock-pill">
-      <button type="button" id="audio-play-btn" class="audio-ctrl-btn audio-play-btn" aria-pressed="false" aria-label="Play dreamy ambient music" title="Play dreamy ambient music">
-        <span class="audio-icon-play" aria-hidden="true">▶</span>
-        <span class="audio-icon-pause" aria-hidden="true">❚❚</span>
-      </button>
-
-      <div class="audio-status-info">
-        <div class="audio-eq" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
-        <div class="audio-labels">
-          <span class="audio-title" id="audio-track-label">Ambient Keys</span>
-          <span class="audio-state" id="audio-state-label">Sound Off · Opt-in</span>
-        </div>
-      </div>
-
-      <button type="button" id="audio-mute-btn" class="audio-ctrl-btn" aria-pressed="false" aria-label="Mute ambient sound" title="Mute or unmute">
-        <span class="audio-icon-unmuted" aria-hidden="true">🔊</span>
-        <span class="audio-icon-muted" aria-hidden="true">🔇</span>
-      </button>
-
-      <div class="audio-volume-wrap">
-        <label for="audio-volume" class="sr-only">Ambient sound volume</label>
-        <input type="range" id="audio-volume" class="audio-volume-slider" min="0" max="1" step="0.05" value="0.35" aria-label="Ambient sound volume">
-      </div>
-
-      <button type="button" id="audio-info-btn" class="audio-ctrl-btn audio-info-btn" aria-expanded="false" aria-controls="audio-embed-popover" aria-label="Music source information" title="Music source options">
-        <span aria-hidden="true">♪</span>
-      </button>
-    </div>
-  </aside>
 
   <!-- Full Certificate Preview Lightbox Modal -->
   <div id="certificate-modal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
