@@ -269,6 +269,9 @@ html.theme-transitions .skill-category-card,
 html.theme-transitions .sai-repo-banner,
 html.theme-transitions .sai-quick-index,
 html.theme-transitions .sai-pr-card,
+html.theme-transitions .contrib-subnav-pill,
+html.theme-transitions .other-pr-card,
+html.theme-transitions .other-verify-strip,
 html.theme-transitions .project-card,
 html.theme-transitions .academic-card,
 html.theme-transitions .achievement-card,
@@ -1753,7 +1756,8 @@ input:focus-visible {
   margin-bottom: 1.35rem;
 }
 
-.sai-repo-title-wrap h3 {
+.sai-repo-title-wrap h3,
+.sai-repo-title-wrap h4 {
   font-size: 1.55rem;
   margin-bottom: 0.45rem;
   display: flex;
@@ -2065,6 +2069,301 @@ a.sai-repo-pill.pill-primary:hover {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--c-charcoal-muted);
+}
+
+/* GitHub Contributions Navigation & Subsection Framing */
+.contrib-profile-link {
+  color: var(--link-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+}
+
+.contrib-profile-link:hover {
+  color: var(--c-charcoal);
+  text-decoration-color: var(--c-gold);
+}
+
+.contrib-subsection-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.contrib-subnav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-full);
+  background: var(--c-surface);
+  border: 1px solid var(--border-medium);
+  color: var(--c-charcoal);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+}
+
+.contrib-subnav-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--c-gold);
+}
+
+.contrib-subnav-index {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.pill-sai .contrib-subnav-index {
+  background: var(--badge-violet-bg);
+  color: var(--badge-violet-fg);
+  border: 1px solid var(--badge-violet-border);
+}
+
+.pill-other .contrib-subnav-index {
+  background: var(--badge-rose-bg);
+  color: var(--badge-rose-fg);
+  border: 1px solid var(--badge-rose-border);
+}
+
+.contrib-subsection {
+  scroll-margin-top: calc(var(--header-height) + 1.25rem);
+}
+
+.contrib-subsection-other {
+  margin-top: 3.75rem;
+  padding-top: 3.25rem;
+  border-top: 1px dashed var(--border-medium);
+}
+
+.contrib-subsection-header {
+  margin-bottom: 1.75rem;
+}
+
+.contrib-subsection-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.contrib-sub-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.contrib-sub-badge.badge-sai {
+  background: var(--badge-violet-bg);
+  color: var(--badge-violet-fg);
+  border: 1px solid var(--badge-violet-border);
+}
+
+.contrib-sub-badge.badge-other {
+  background: var(--badge-rose-bg);
+  color: var(--badge-rose-fg);
+  border: 1px solid var(--badge-rose-border);
+}
+
+.contrib-sub-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--c-charcoal-muted);
+}
+
+.contrib-subsection-title {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c-charcoal);
+  margin-bottom: 0.45rem;
+}
+
+.contrib-subsection-desc {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--c-charcoal-body);
+  max-width: 780px;
+}
+
+/* Subsection B: Other GitHub Contributions Cards */
+.other-prs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.other-pr-card {
+  background: var(--c-surface);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--c-rose);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: var(--transition);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.other-pr-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-medium);
+  border-left-color: var(--c-gold);
+}
+
+.other-pr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.other-repo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--badge-gold-bg);
+  color: var(--badge-gold-fg);
+  border: 1px solid var(--badge-gold-border);
+  transition: var(--transition);
+}
+
+.other-repo-badge:hover {
+  transform: translateY(-1px);
+  border-color: var(--c-gold);
+}
+
+.other-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+}
+
+.other-status-badge.status-closed {
+  background: var(--badge-rose-bg);
+  color: var(--badge-rose-fg);
+  border: 1px solid var(--badge-rose-border);
+}
+
+.other-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-rose);
+  flex-shrink: 0;
+}
+
+.other-pr-title {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--c-charcoal);
+}
+
+.other-pr-title a {
+  color: var(--c-charcoal);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+}
+
+.other-pr-title a:hover {
+  text-decoration-color: var(--c-rose);
+}
+
+.other-pr-meta-line {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--c-charcoal-muted);
+  word-break: break-word;
+}
+
+.other-pr-meta-line code {
+  font-family: var(--font-mono);
+  background: var(--c-surface-alt);
+  padding: 0.08rem 0.3rem;
+  border-radius: 4px;
+  color: var(--c-charcoal);
+}
+
+.other-pr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-full);
+  background: var(--c-surface-alt);
+  color: var(--c-charcoal);
+  border: 1px solid var(--border-medium);
+  transition: var(--transition);
+}
+
+.other-pr-link:hover {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-color: var(--btn-primary-bg);
+}
+
+.other-verify-strip {
+  margin-top: 1.5rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--c-charcoal-body);
+}
+
+.other-verify-strip a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--link-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+}
+
+.other-verify-strip a:hover {
+  color: var(--c-charcoal);
 }
 
 /* --------------------------------------------------------------------------
@@ -2567,6 +2866,7 @@ a.sai-repo-pill.pill-primary:hover {
   .about-grid,
   .skills-grid,
   .sai-contributions-grid,
+  .other-prs-grid,
   .achievements-grid,
   .academic-meta-grid {
     grid-template-columns: 1fr;
@@ -2679,6 +2979,7 @@ a.sai-repo-pill.pill-primary:hover {
   .sai-repo-banner,
   .academic-card,
   .sai-pr-card,
+  .other-pr-card,
   .achievement-card,
   .project-content {
     padding: 1.45rem;

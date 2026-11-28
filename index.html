@@ -54,7 +54,7 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#about" class="nav-link">About</a>
         <a href="#skills" class="nav-link">Skills</a>
-        <a href="#sai-contributions" class="nav-link">S&amp;AI Contributions</a>
+        <a href="#github-contributions" class="nav-link">GitHub Contributions</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#education-achievements" class="nav-link">Education</a>
         <a href="#beyond" class="nav-link">Beyond Code</a>
@@ -116,8 +116,8 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#sai-contributions" class="btn-primary">
-              S&amp;AI Contributions <span class="arrow" aria-hidden="true">↓</span>
+            <a href="#github-contributions" class="btn-primary">
+              GitHub Contributions <span class="arrow" aria-hidden="true">↓</span>
             </a>
             <a href="#projects" class="link-secondary">
               Explore Projects <span aria-hidden="true">→</span>
@@ -311,7 +311,7 @@
             </div>
             <div class="skill-crossref-row">
               <span class="skill-crossref-label">S&amp;AI PRs:</span>
-              <a href="#sai-contributions" class="skill-crossref-link">Java Tasks 11–20 ↓</a>
+              <a href="#sai-pull-requests" class="skill-crossref-link">Java Tasks 11–20 ↓</a>
               <a href="#task-r45-t011" class="skill-crossref-link">Contract Parsing (R45-T011)</a>
               <a href="#task-r45-t016" class="skill-crossref-link">Pure Helper Refactor (R45-T016)</a>
             </div>
@@ -414,7 +414,7 @@
             </div>
             <div class="skill-crossref-row">
               <span class="skill-crossref-label">S&amp;AI Workflow:</span>
-              <a href="#sai-contributions" class="skill-crossref-link">Maven Surefire &amp; Checkstyle Runners ↓</a>
+              <a href="#sai-pull-requests" class="skill-crossref-link">Maven Surefire &amp; Checkstyle Runners ↓</a>
             </div>
           </div>
 
@@ -449,25 +449,52 @@
     </section>
 
     <!-- ======================================================================
-         03. S&AI Open-Source Contributions
+         03. GitHub Contributions
          ====================================================================== -->
-    <section id="sai-contributions" class="section section-subtle" aria-labelledby="sai-heading">
+    <section id="github-contributions" class="section section-subtle" aria-labelledby="github-contributions-heading">
       <div class="container">
         <header class="section-header">
-          <span class="section-label">03 / S&amp;AI Open Source</span>
-          <h2 id="sai-heading" class="section-title">S&amp;AI Open-Source <em>Contributions</em></h2>
+          <span class="section-label">03 / Open Source &amp; Pull Requests</span>
+          <h2 id="github-contributions-heading" class="section-title">GitHub <em>Contributions</em></h2>
           <p class="section-desc">
-            Individual pull request contributions submitted under the official S&amp;AI-Projects organization repository. Each entry provides the Task ID, PR title, exact files modified, technical rationale, current GitHub status, and direct PR verification link.
+            Verified pull requests authored under <a href="https://github.com/shyamlibakale1001-alt" target="_blank" rel="noopener noreferrer" class="contrib-profile-link">@shyamlibakale1001-alt</a>, organized into my official S&amp;AI coursework pull requests and additional external repository pull requests.
           </p>
+          <nav class="contrib-subsection-nav" aria-label="GitHub Contributions Subsections">
+            <a href="#sai-pull-requests" class="contrib-subnav-pill pill-sai">
+              <span class="contrib-subnav-index">A</span>
+              <span>S&amp;AI Pull Requests (10 PRs)</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#other-github-contributions" class="contrib-subnav-pill pill-other">
+              <span class="contrib-subnav-index">B</span>
+              <span>Other GitHub Contributions (2 PRs)</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </nav>
         </header>
 
-        <!-- Official Repository Showcase Banner -->
-        <div class="sai-repo-banner">
-          <div class="sai-repo-header">
-            <div class="sai-repo-title-wrap">
-              <h3>
-                <span aria-hidden="true">📦</span> S-AI-Projects / TheAlgorithms-Java
-              </h3>
+        <!-- ==================================================================
+             Subsection A: S&AI Pull Requests
+             ================================================================== -->
+        <div id="sai-pull-requests" class="contrib-subsection" aria-labelledby="sai-pull-requests-heading">
+          <div class="contrib-subsection-header">
+            <div class="contrib-subsection-meta">
+              <span class="contrib-sub-badge badge-sai">Subsection A · S&amp;AI Assessment</span>
+              <span class="contrib-sub-count">10 Pull Requests (Tasks 11–20)</span>
+            </div>
+            <h3 id="sai-pull-requests-heading" class="contrib-subsection-title">S&amp;AI Pull Requests</h3>
+            <p class="contrib-subsection-desc">
+              Individual pull request contributions submitted under the official S&amp;AI-Projects organization repository. Each entry provides the Task ID, PR title, exact files modified, technical rationale, current GitHub status, and direct PR verification link.
+            </p>
+          </div>
+
+          <!-- Official Repository Showcase Banner -->
+          <div class="sai-repo-banner">
+            <div class="sai-repo-header">
+              <div class="sai-repo-title-wrap">
+                <h4>
+                  <span aria-hidden="true">📦</span> S-AI-Projects / TheAlgorithms-Java
+                </h4>
               <p class="sai-repo-desc">
                 Official S&amp;AI-Projects repository where 10 assigned tasks (<code>R45-T011</code> through <code>R45-T020</code>) were implemented on student feature branches covering Javadoc contracts, boundary assertions, invariant checks, scaling experiments, and regression suites.
               </p>
@@ -522,9 +549,9 @@
               <span class="sai-status-badge"><span class="sai-status-dot" aria-hidden="true"></span> Open (Pending Review)</span>
             </div>
 
-            <h3 class="sai-pr-title">
+            <h4 class="sai-pr-title">
               <a href="https://github.com/S-AI-Projects/TheAlgorithms-Java/pull/53" target="_blank" rel="noopener noreferrer">[R45-T011] Add contract regression checks for ComplexNumberMultiply</a>
-            </h3>
+            </h4>
             <div class="sai-pr-branch">Branch: student/e26b07f0813/R45-T011</div>
 
             <div class="sai-pr-section-block">
@@ -568,9 +595,9 @@
               <span class="sai-status-badge"><span class="sai-status-dot" aria-hidden="true"></span> Open (Pending Review)</span>
             </div>
 
-            <h3 class="sai-pr-title">
+            <h4 class="sai-pr-title">
               <a href="https://github.com/S-AI-Projects/TheAlgorithms-Java/pull/54" target="_blank" rel="noopener noreferrer">[R45-T012] Define and test supported boundaries of TortoiseHareAlgo.Node</a>
-            </h3>
+            </h4>
             <div class="sai-pr-branch">Branch: student/e26b07f0813/R45-T012</div>
 
             <div class="sai-pr-section-block">
@@ -614,9 +641,9 @@
               <span class="sai-status-badge"><span class="sai-status-dot" aria-hidden="true"></span> Open (Pending Review)</span>
             </div>
 
-            <h3 class="sai-pr-title">
+            <h4 class="sai-pr-title">
               <a href="https://github.com/S-AI-Projects/TheAlgorithms-Java/pull/52" target="_blank" rel="noopener noreferrer">[R45-T013] Add reference-comparison checks for FairShareScheduling.addWeight</a>
-            </h3>
+            </h4>
             <div class="sai-pr-branch">Branch: student/e26b07f0813/R45-T013</div>
 
             <div class="sai-pr-section-block">
@@ -660,9 +687,9 @@
               <span class="sai-status-badge"><span class="sai-status-dot" aria-hidden="true"></span> Open (Pending Review)</span>
             </div>
 
-            <h3 class="sai-pr-title">
+            <h4 class="sai-pr-title">
               <a href="https://github.com/S-AI-Projects/TheAlgorithms-Java/pull/55" target="_blank" rel="noopener noreferrer">[R45-T014] Add traversal invariant checks for BipartiteGraphDFS</a>
-            </h3>
+            </h4>
             <div class="sai-pr-branch">Branch: student/e26b07f0813/R45-T014</div>
 
             <div class="sai-pr-section-block">
@@ -706,9 +733,9 @@
               <span class="sai-status-badge"><span class="sai-status-dot" aria-hidden="true"></span> Open (Pending Review)</span>
             </div>
 
-            <h3 class="sai-pr-title">
+            <h4 class="sai-pr-title">
               <a href="https://github.com/S-AI-Projects/TheAlgorithms-Java/pull/51" target="_blank" rel="noopener noreferrer">[R45-T015] Add determinism checks for HowManyTimesRotated</a>
-            </h3>
+            </h4>
             <div class="sai-pr-branch">Branch: student/e26b07f0813/R45-T015</div>
 
             <div class="sai-pr-section-block">
@@ -752,9 +779,9 @@
               <span class="sai-status-badge"><span class="sai-status-dot" aria-hidden="true"></span> Open (Pending Review)</span>
             </div>
 
-            <h3 class="sai-pr-title">
+            <h4 class="sai-pr-title">
               <a href="https://github.com/S-AI-Projects/TheAlgorithms-Java/pull/56" target="_blank" rel="noopener noreferrer">[R45-T016] Simplify pixel-to-figure coordinate mapping in Mandelbrot</a>
-            </h3>
+            </h4>
             <div class="sai-pr-branch">Branch: student/e26b07f0813/R45-T016</div>
 
             <div class="sai-pr-section-block">
@@ -798,9 +825,9 @@
               <span class="sai-status-badge"><span class="sai-status-dot" aria-hidden="true"></span> Open (Pending Review)</span>
             </div>
 
-            <h3 class="sai-pr-title">
+            <h4 class="sai-pr-title">
               <a href="https://github.com/S-AI-Projects/TheAlgorithms-Java/pull/57" target="_blank" rel="noopener noreferrer">[R45-T017] Publish runnable worked example and tests for AESEncryption</a>
-            </h3>
+            </h4>
             <div class="sai-pr-branch">Branch: student/e26b07f0813/R45-T017</div>
 
             <div class="sai-pr-section-block">
@@ -844,9 +871,9 @@
               <span class="sai-status-badge"><span class="sai-status-dot" aria-hidden="true"></span> Open (Pending Review)</span>
             </div>
 
-            <h3 class="sai-pr-title">
+            <h4 class="sai-pr-title">
               <a href="https://github.com/S-AI-Projects/TheAlgorithms-Java/pull/58" target="_blank" rel="noopener noreferrer">[R45-T018] Cover failure and empty-result paths of HierholzerAlgorithm</a>
-            </h3>
+            </h4>
             <div class="sai-pr-branch">Branch: student/e26b07f0813/R45-T018</div>
 
             <div class="sai-pr-section-block">
@@ -890,9 +917,9 @@
               <span class="sai-status-badge"><span class="sai-status-dot" aria-hidden="true"></span> Open (Pending Review)</span>
             </div>
 
-            <h3 class="sai-pr-title">
+            <h4 class="sai-pr-title">
               <a href="https://github.com/S-AI-Projects/TheAlgorithms-Java/pull/59" target="_blank" rel="noopener noreferrer">[R45-T019] Document complexity and measure scaling of HeapElement</a>
-            </h3>
+            </h4>
             <div class="sai-pr-branch">Branch: student/e26b07f0813/R45-T019</div>
 
             <div class="sai-pr-section-block">
@@ -936,9 +963,9 @@
               <span class="sai-status-badge"><span class="sai-status-dot" aria-hidden="true"></span> Open (Pending Review)</span>
             </div>
 
-            <h3 class="sai-pr-title">
+            <h4 class="sai-pr-title">
               <a href="https://github.com/S-AI-Projects/TheAlgorithms-Java/pull/60" target="_blank" rel="noopener noreferrer">[R45-T020] Strengthen regression tests for Autokey.encrypt</a>
-            </h3>
+            </h4>
             <div class="sai-pr-branch">Branch: student/e26b07f0813/R45-T020</div>
 
             <div class="sai-pr-section-block">
@@ -975,6 +1002,132 @@
             </div>
           </article>
 
+        </div>
+        </div>
+
+        <!-- ==================================================================
+             Subsection B: Other GitHub Contributions
+             ================================================================== -->
+        <div id="other-github-contributions" class="contrib-subsection contrib-subsection-other" aria-labelledby="other-contributions-heading">
+          <div class="contrib-subsection-header">
+            <div class="contrib-subsection-meta">
+              <span class="contrib-sub-badge badge-other">Subsection B · External Repositories</span>
+              <span class="contrib-sub-count">2 Verified Public Pull Requests</span>
+            </div>
+            <h3 id="other-contributions-heading" class="contrib-subsection-title">Other GitHub Contributions</h3>
+            <p class="contrib-subsection-desc">
+              Additional public pull requests personally authored by <a href="https://github.com/shyamlibakale1001-alt" target="_blank" rel="noopener noreferrer" class="contrib-profile-link">@shyamlibakale1001-alt</a> outside the S&amp;AI coursework repository, documented from their actual GitHub diffs and review history.
+            </p>
+          </div>
+
+          <div class="other-prs-grid">
+
+            <!-- External PR #1: kartikktripathi/NovaStudios PR #119 -->
+            <article id="other-pr-novastudios-119" class="other-pr-card">
+              <div class="other-pr-header">
+                <a href="https://github.com/kartikktripathi/NovaStudios" target="_blank" rel="noopener noreferrer" class="other-repo-badge" aria-label="View repository kartikktripathi/NovaStudios on GitHub">
+                  <span aria-hidden="true">📁</span>
+                  <span>kartikktripathi/NovaStudios</span>
+                </a>
+                <span class="other-status-badge status-closed">
+                  <span class="other-status-dot" aria-hidden="true"></span>
+                  Closed (Unmerged)
+                </span>
+              </div>
+
+              <h4 class="other-pr-title">
+                <a href="https://github.com/kartikktripathi/NovaStudios/pull/119" target="_blank" rel="noopener noreferrer">
+                  Added missing News Thumbnails on the News Page
+                </a>
+              </h4>
+
+              <div class="other-pr-meta-line">
+                PR #119 · Branch: <code>news-thumbnail</code> → <code>main</code> · Jul 9 – Jul 13, 2026
+              </div>
+
+              <div class="sai-pr-section-block">
+                <div class="sai-block-title"><span aria-hidden="true">🛠️</span> Contribution Summary</div>
+                <div class="sai-block-text">
+                  Replaced six text placeholder containers in <code>news.html</code> and one headquarters map placeholder in <code>contact.html</code> with rendered <code>&lt;img&gt;</code> elements backed by seven newly added image assets (<code>Stellar-Horizon.jpeg</code>, <code>Nova+Growth.jpeg</code>, <code>Sustainability.jpeg</code>, <code>Tokyo-Park.jpeg</code>, <code>Ashenmoor.jpeg</code>, <code>Nova-engine.jpeg</code>, and <code>HQmap.jpg</code>) across 9 changed files to address Issue #23. Closed unmerged after maintainer review flagged the bundled contact asset as unintended in this PR.
+                </div>
+              </div>
+
+              <div class="sai-pr-concepts">
+                <span class="sai-concept-chip">HTML5</span>
+                <span class="sai-concept-chip">Image Assets (9 Files)</span>
+                <span class="sai-concept-chip">Issue #23</span>
+              </div>
+
+              <div class="sai-pr-url-row">
+                <strong>Pull Request:</strong> <a href="https://github.com/kartikktripathi/NovaStudios/pull/119" target="_blank" rel="noopener noreferrer">https://github.com/kartikktripathi/NovaStudios/pull/119</a>
+              </div>
+
+              <div class="sai-pr-footer">
+                <a href="https://github.com/kartikktripathi/NovaStudios/pull/119" target="_blank" rel="noopener noreferrer" class="other-pr-link" aria-label="View Pull Request 119 on kartikktripathi/NovaStudios on GitHub">
+                  <span>View PR #119 on GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="sai-pr-meta-tag">UI Assets · News Page</span>
+              </div>
+            </article>
+
+            <!-- External PR #2: kartikktripathi/NovaStudios PR #118 -->
+            <article id="other-pr-novastudios-118" class="other-pr-card">
+              <div class="other-pr-header">
+                <a href="https://github.com/kartikktripathi/NovaStudios" target="_blank" rel="noopener noreferrer" class="other-repo-badge" aria-label="View repository kartikktripathi/NovaStudios on GitHub">
+                  <span aria-hidden="true">📁</span>
+                  <span>kartikktripathi/NovaStudios</span>
+                </a>
+                <span class="other-status-badge status-closed">
+                  <span class="other-status-dot" aria-hidden="true"></span>
+                  Closed (Unmerged)
+                </span>
+              </div>
+
+              <h4 class="other-pr-title">
+                <a href="https://github.com/kartikktripathi/NovaStudios/pull/118" target="_blank" rel="noopener noreferrer">
+                  Fix missing headquarters map on contact page
+                </a>
+              </h4>
+
+              <div class="other-pr-meta-line">
+                PR #118 · Branch: <code>contact-map</code> → <code>main</code> · Jul 9 – Jul 13, 2026
+              </div>
+
+              <div class="sai-pr-section-block">
+                <div class="sai-block-title"><span aria-hidden="true">🛠️</span> Contribution Summary</div>
+                <div class="sai-block-text">
+                  Submitted to resolve Issue #22 after closing an earlier merge-conflict attempt (PR #34), adding the static <code>HQmap.jpg</code> headquarters map image asset for the NovaStudios Contact Us page. Closed unmerged after maintainer review noted the contact page markup still displayed the placeholder in that branch diff.
+                </div>
+              </div>
+
+              <div class="sai-pr-concepts">
+                <span class="sai-concept-chip">Static Assets</span>
+                <span class="sai-concept-chip">Git Workflow</span>
+                <span class="sai-concept-chip">Issue #22</span>
+              </div>
+
+              <div class="sai-pr-url-row">
+                <strong>Pull Request:</strong> <a href="https://github.com/kartikktripathi/NovaStudios/pull/118" target="_blank" rel="noopener noreferrer">https://github.com/kartikktripathi/NovaStudios/pull/118</a>
+              </div>
+
+              <div class="sai-pr-footer">
+                <a href="https://github.com/kartikktripathi/NovaStudios/pull/118" target="_blank" rel="noopener noreferrer" class="other-pr-link" aria-label="View Pull Request 118 on kartikktripathi/NovaStudios on GitHub">
+                  <span>View PR #118 on GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="sai-pr-meta-tag">Contact Page · Assets</span>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="other-verify-strip">
+            <span>Public PR filter in external repository:</span>
+            <a href="https://github.com/kartikktripathi/NovaStudios/pulls?q=is%3Apr+author%3Ashyamlibakale1001-alt" target="_blank" rel="noopener noreferrer">
+              kartikktripathi/NovaStudios PRs authored by @shyamlibakale1001-alt <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
