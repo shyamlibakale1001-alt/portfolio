@@ -49,6 +49,25 @@
   var themeToggleBtn = document.getElementById('theme-toggle');
   var metaTheme = document.getElementById('theme-color-meta');
   var navToggle = document.getElementById('nav-toggle');
+  var arcPalette = {
+    primary: '#7E56C2',
+    secondary: '#C88C32',
+    core: '#D96B84',
+    glow: 'rgba(126, 86, 194, 0.32)'
+  };
+
+  function syncArcThemeColors() {
+    if (!window.getComputedStyle) return;
+    var styles = window.getComputedStyle(root);
+    var p = styles.getPropertyValue('--arc-primary').trim();
+    var s = styles.getPropertyValue('--arc-secondary').trim();
+    var c = styles.getPropertyValue('--arc-core').trim();
+    var g = styles.getPropertyValue('--arc-glow').trim();
+    if (p) arcPalette.primary = p;
+    if (s) arcPalette.secondary = s;
+    if (c) arcPalette.core = c;
+    if (g) arcPalette.glow = g;
+  }
 
   function applyTheme(theme) {
     var isDark = theme === 'dark';
@@ -61,6 +80,7 @@
       themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
       themeToggleBtn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     }
+    syncArcThemeColors();
   }
 
   var initialTheme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -321,9 +341,10 @@
   );
   updateScrollProgress();
 
-  /* Gentle mouse aura & subtle hero artboard parallax on pointer: fine devices */
+  /* Gentle mouse aura, pure-JS Electric Arc Cursor canvas, & hero parallax on fine pointers */
   var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   var cursorAura = document.getElementById('cursor-aura');
+  var arcCanvas = document.getElementById('arc-cursor-canvas');
   var heroSection = document.querySelector('.hero');
   var artboard = document.querySelector('.artboard');
 
@@ -348,6 +369,144 @@
       }
     };
 
+    /* Pure Canvas Electric Arc Trail Engine (sleeps automatically when idle) */
+    var arcCtx = arcCanvas && arcCanvas.getContext ? arcCanvas.getContext('2d') : null;
+    var arcTrail = [];
+    var arcBursts = [];
+    var arcRaf = null;
+    var lastArcSample = null;
+    var TRAIL_LIFE_MS = 270;
+    var BURST_LIFE_MS = 240;
+
+    function resizeArcCanvas() {
+      if (!arcCanvas || !arcCtx) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      arcCanvas.width = Math.floor(window.innerWidth * dpr);
+      arcCanvas.height = Math.floor(window.innerHeight * dpr);
+      arcCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function buildJaggedSegment(x1, y1, x2, y2, spread) {
+      var dx = x2 - x1;
+      var dy = y2 - y1;
+      var len = Math.hypot(dx, dy);
+      if (len < 6) {
+        return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
+      }
+      var nx = -dy / len;
+      var ny = dx / len;
+      var steps = Math.min(5, Math.max(2, Math.floor(len / 14)));
+      var pts = [{ x: x1, y: y1 }];
+      for (var i = 1; i < steps; i++) {
+        var t = i / steps;
+        var taper = Math.sin(t * Math.PI);
+        var offset = (Math.random() - 0.5) * 2 * spread * taper;
+        pts.push({
+          x: x1 + dx * t + nx * offset,
+          y: y1 + dy * t + ny * offset
+        });
+      }
+      pts.push({ x: x2, y: y2 });
+      return pts;
+    }
+
+    function strokePolyline(pts, color, width, alpha, glowColor, glowSize) {
+      if (!arcCtx || pts.length < 2 || alpha <= 0.01) return;
+      arcCtx.save();
+      arcCtx.beginPath();
+      arcCtx.moveTo(pts[0].x, pts[0].y);
+      for (var i = 1; i < pts.length; i++) {
+        arcCtx.lineTo(pts[i].x, pts[i].y);
+      }
+      arcCtx.strokeStyle = color;
+      arcCtx.lineWidth = width;
+      arcCtx.lineCap = 'round';
+      arcCtx.lineJoin = 'round';
+      arcCtx.globalAlpha = alpha;
+      if (glowSize > 0 && glowColor) {
+        arcCtx.shadowColor = glowColor;
+        arcCtx.shadowBlur = glowSize;
+      }
+      arcCtx.stroke();
+      arcCtx.restore();
+    }
+
+    function spawnClickArcs(cx, cy) {
+      var now = performance.now();
+      var count = 5;
+      for (var i = 0; i < count; i++) {
+        var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        var reach = 18 + Math.random() * 18;
+        arcBursts.push({
+          x1: cx,
+          y1: cy,
+          x2: cx + Math.cos(angle) * reach,
+          y2: cy + Math.sin(angle) * reach,
+          born: now,
+          life: BURST_LIFE_MS,
+          color: i % 2 === 0 ? arcPalette.primary : arcPalette.secondary
+        });
+      }
+      scheduleArcFrame();
+    }
+
+    function drawArcFrame(now) {
+      if (!arcCtx || !arcCanvas) {
+        arcRaf = null;
+        return;
+      }
+
+      arcCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      while (arcTrail.length > 0 && now - arcTrail[0].born > TRAIL_LIFE_MS) {
+        arcTrail.shift();
+      }
+      arcBursts = arcBursts.filter(function (b) {
+        return now - b.born <= b.life;
+      });
+
+      /* Draw trailing electric filaments between active cursor path vertices */
+      for (var i = 1; i < arcTrail.length; i++) {
+        var p0 = arcTrail[i - 1];
+        var p1 = arcTrail[i];
+        var age = now - p1.born;
+        var life = Math.max(0, 1 - age / TRAIL_LIFE_MS);
+        var spread = Math.min(11, Math.max(3, Math.hypot(p1.x - p0.x, p1.y - p0.y) * 0.28)) * life;
+        var pts = buildJaggedSegment(p0.x, p0.y, p1.x, p1.y, spread);
+
+        strokePolyline(pts, arcPalette.primary, 2.5 * life + 0.4, life * 0.55, arcPalette.glow, 10);
+        strokePolyline(pts, arcPalette.core, 1.05 * life + 0.25, life * 0.9, null, 0);
+      }
+
+      /* Draw subtle gold secondary branches & click sparks */
+      for (var j = 0; j < arcBursts.length; j++) {
+        var b = arcBursts[j];
+        var bLife = Math.max(0, 1 - (now - b.born) / b.life);
+        var bPts = buildJaggedSegment(b.x1, b.y1, b.x2, b.y2, 6 * bLife);
+        strokePolyline(bPts, b.color, 1.8 * bLife + 0.3, bLife * 0.65, arcPalette.glow, 7);
+        strokePolyline(bPts, arcPalette.core, 0.85 * bLife + 0.2, bLife * 0.88, null, 0);
+      }
+
+      if (arcTrail.length > 1 || arcBursts.length > 0) {
+        arcRaf = window.requestAnimationFrame(drawArcFrame);
+      } else {
+        arcCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        arcRaf = null;
+      }
+    }
+
+    function scheduleArcFrame() {
+      if (!arcRaf && arcCtx) {
+        arcRaf = window.requestAnimationFrame(drawArcFrame);
+      }
+    }
+
+    if (arcCanvas && arcCtx) {
+      resizeArcCanvas();
+      syncArcThemeColors();
+      window.addEventListener('resize', resizeArcCanvas, { passive: true });
+    }
+
     document.addEventListener(
       'mousemove',
       function (e) {
@@ -360,6 +519,48 @@
         if (!auraRaf) {
           auraRaf = window.requestAnimationFrame(renderAura);
         }
+
+        if (arcCtx) {
+          var now = performance.now();
+          if (!lastArcSample) {
+            lastArcSample = { x: e.clientX, y: e.clientY, born: now };
+            arcTrail.push(lastArcSample);
+          } else {
+            var dist = Math.hypot(e.clientX - lastArcSample.x, e.clientY - lastArcSample.y);
+            if (dist >= 4) {
+              var pt = { x: e.clientX, y: e.clientY, born: now };
+              arcTrail.push(pt);
+              if (arcTrail.length > 22) arcTrail.shift();
+
+              /* Emit occasional delicate micro-branch when moving swiftly */
+              if (dist > 18 && arcBursts.length < 10 && Math.random() < 0.42) {
+                var ang = Math.atan2(e.clientY - lastArcSample.y, e.clientX - lastArcSample.x) + (Math.random() - 0.5) * 2.1;
+                var forkLen = 10 + Math.random() * 14;
+                arcBursts.push({
+                  x1: e.clientX,
+                  y1: e.clientY,
+                  x2: e.clientX + Math.cos(ang) * forkLen,
+                  y2: e.clientY + Math.sin(ang) * forkLen,
+                  born: now,
+                  life: 180,
+                  color: arcPalette.secondary
+                });
+              }
+              lastArcSample = pt;
+              scheduleArcFrame();
+            }
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      'mousedown',
+      function (e) {
+        if (e.button === 0 && arcCtx) {
+          spawnClickArcs(e.clientX, e.clientY);
+        }
       },
       { passive: true }
     );
@@ -369,6 +570,7 @@
         auraVisible = false;
         cursorAura.classList.remove('is-active');
       }
+      lastArcSample = null;
     });
 
     if (heroSection && artboard) {

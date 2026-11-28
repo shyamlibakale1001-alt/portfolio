@@ -140,6 +140,10 @@ html {
   --secret-bg: linear-gradient(145deg, #F8F3FC 0%, #F5EDF4 52%, #F3EEE7 100%);
   --secret-border: rgba(111, 79, 150, 0.28);
   --cursor-aura: radial-gradient(circle, rgba(217, 194, 240, 0.24) 0%, rgba(231, 201, 138, 0.12) 45%, transparent 72%);
+  --arc-primary: #7E56C2;
+  --arc-secondary: #C88C32;
+  --arc-core: #D96B84;
+  --arc-glow: rgba(126, 86, 194, 0.32);
 
   /* Typography & Layout Geometry */
   --font-serif: 'Newsreader', 'Playfair Display', 'Georgia', serif;
@@ -274,6 +278,10 @@ html {
   --secret-bg: linear-gradient(145deg, #211B2E 0%, #271E2C 52%, #1E1C2A 100%);
   --secret-border: rgba(201, 169, 240, 0.34);
   --cursor-aura: radial-gradient(circle, rgba(201, 169, 240, 0.18) 0%, rgba(231, 201, 138, 0.10) 45%, transparent 72%);
+  --arc-primary: #C9A9F0;
+  --arc-secondary: #E7C98A;
+  --arc-core: #FBF9F6;
+  --arc-glow: rgba(201, 169, 240, 0.45);
 }
 
 html.intro-active,
@@ -3215,7 +3223,14 @@ a.sai-repo-pill.pill-primary:hover {
     transition-duration: 0.01ms !important;
   }
 
-  .cursor-aura {
+  .cursor-aura,
+  .arc-cursor-canvas {
+    display: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .arc-cursor-canvas {
     display: none !important;
   }
 }
@@ -3223,6 +3238,15 @@ a.sai-repo-pill.pill-primary:hover {
 /* --------------------------------------------------------------------------
    18. Cinematic Intro Overlay, Interactive Reveals, Easter Egg & Audio Dock
    -------------------------------------------------------------------------- */
+.arc-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9400;
+}
+
 .cursor-aura {
   position: fixed;
   top: 0;
